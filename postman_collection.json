@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Real-Time Chat API with JWT Authentication",
+    "description": "Backend-only real-time chat system using Django, JWT, and WebSockets.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/accounts/register/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "accounts", "register", ""]
+        }
+      }
+    },
+    {
+      "name": "Login User (Get JWT Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/accounts/login/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "accounts", "login", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"access_token\", jsonData.access);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Chat History (Authenticated)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/chat/history/?room=global",
+          "host": ["{{base_url}}"],
+          "path": ["api", "chat", "history", ""],
+          "query": [
+            {
+              "key": "room",
+              "value": "global"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
